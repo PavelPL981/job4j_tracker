@@ -40,23 +40,23 @@ public class Tracker {
 
     public boolean replace(int id, Item item) {
         int index = indexOf(id);
-        boolean result = index != -1;
-        if (result) {
-            items[index] = item;
-            item.setId(id);
+        if (index == -1) {
+            return false;
         }
-        return result;
+        items[index] = item;
+        item.setId(id);
+        return true;
     }
 
     public void delete(int id) {
         int index = indexOf(id);
         if (index == -1) {
             System.out.println("Ошибка! Был введен не существующий id.");
-        } else {
-            System.arraycopy(items, index + 1, items, index, size - index - 1);
-            items[size - 1] = null;
-            size--;
+            return;
         }
+        System.arraycopy(items, index + 1, items, index, size - index - 1);
+        items[size - 1] = null;
+        size--;
     }
 
     private int indexOf(int id) {
@@ -64,7 +64,7 @@ public class Tracker {
         for (int index = 0; index < size; index++) {
             if (items[index].getId() == id) {
                 result = index;
-                break;
+                return result;
             }
         }
         return result;
