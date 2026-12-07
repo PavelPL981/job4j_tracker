@@ -15,13 +15,10 @@ public class Matches {
             System.out.println(player + ": введите число от 1 до 3:");
             int matches = Integer.parseInt(input.nextLine());
 
-            if (matches <= 3 && matches <= count && matches >= 1) {
+            if (matches >= 1 && matches <= 3 && matches <= count) {
                 turn = !turn;
                 count -= matches;
                 System.out.println("Остаток спичек: " + count);
-                if (count == 0) {
-                    break;
-                }
             } else {
                 System.out.println("Некорректный ввод. Введите число от 1 до 3 и не более остатка. Остаток = " + count);
             }
