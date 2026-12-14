@@ -20,12 +20,12 @@ public class StartUI {
             } else if (select == 1) {
                 System.out.println("=== Вывод всех заявок ===");
                 Item[] items = tracker.findAll();
-                if (items.length > 0) {
-                    for (Item item : items) {
-                        System.out.println(item);
-                    }
-                } else {
+                if (items.length == 0) {
                     System.out.println("Хранилище еще не содержит заявок");
+                    continue;
+                }
+                for (Item item : items) {
+                    System.out.println(item);
                 }
             } else if (select == 6) {
                 run = false;
